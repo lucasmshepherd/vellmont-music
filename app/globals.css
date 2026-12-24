@@ -304,11 +304,16 @@ p {
   max-width: 41ch;
   font-size: clamp(1rem, 1.3vw, 1.4rem);
 }
+.catalog-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1rem 1.5rem;
+  margin-top: 2rem;
+}
 .underline {
-  display: inline-block;
   border-bottom: 1px solid;
   padding-bottom: 5px;
-  margin-top: 2rem;
 }
 #label {
   grid-template-columns: 1.6fr 1fr;

@@ -1,5 +1,6 @@
 export const artist = {
   name: "Dead Herd",
+  website: "https://deadherd.com",
   photo: "/band.webp",
   genre: "Industrial electronic",
   bio: "Industrial metal meets the dance floor. Dead Herd turns distorted guitars, heavy synths and a healthy distrust of authority into protest songs you can move to.",

@@ -1,6 +1,22 @@
 "use client";
 import { useRef } from "react";
 import { artist, single } from "../lib/catalog";
+
+function ArtistWebsite() {
+  const domain = new URL(artist.website).hostname;
+  return (
+    <a
+      className="underline"
+      href={artist.website}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`${domain} (opens in a new tab)`}
+    >
+      {domain} <span aria-hidden>↗</span>
+    </a>
+  );
+}
+
 export default function Catalog() {
   const dialog = useRef<HTMLDialogElement>(null);
   const show = () => dialog.current?.showModal();
@@ -25,9 +41,12 @@ export default function Catalog() {
           <small>Artist spotlight</small>
           <h2>{artist.name}</h2>
           <p>{artist.bio}</p>
-          <button className="underline" onClick={show}>
-            {single.title}
-          </button>
+          <div className="catalog-actions">
+            <button className="underline" onClick={show}>
+              {single.title}
+            </button>
+            <ArtistWebsite />
+          </div>
         </div>
         <img
           src={artist.photo}
@@ -56,13 +75,16 @@ export default function Catalog() {
           <small>{artist.name} · Single</small>
           <h2 id="track">{single.title}</h2>
           <p>{single.description}</p>
-          <a
-            href="#artists"
-            className="underline"
-            onClick={() => dialog.current?.close()}
-          >
-            Meet {artist.name}
-          </a>
+          <div className="catalog-actions">
+            <a
+              href="#artists"
+              className="underline"
+              onClick={() => dialog.current?.close()}
+            >
+              Meet {artist.name}
+            </a>
+            <ArtistWebsite />
+          </div>
         </article>
       </dialog>
     </>
