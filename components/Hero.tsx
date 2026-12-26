@@ -27,6 +27,7 @@ export default function Hero() {
           <a href="#releases">Releases</a>
           <a href="#artists">Artists</a>
           <a href="#label">Label</a>
+          <a href="#why-ai">Why AI?</a>
         </nav>
         <button
           id="motion"

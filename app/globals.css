@@ -159,7 +159,8 @@ h1 {
   line-height: 0.87;
   margin: 0.21em 0 0.33em -0.058em;
 }
-h1 span {
+h1 span,
+#studio-note span {
   color: var(--gold);
 }
 .cta {
@@ -325,6 +326,37 @@ p {
 #label h2 {
   font-size: 6vw;
 }
+#why-ai {
+  margin-inline: var(--pad);
+  border-top: 1px solid #f6dcad42;
+  padding-block: 7vw;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  align-items: center;
+  gap: 6vw;
+}
+#why-ai img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: lighten;
+}
+#studio-note {
+  font-size: clamp(3rem, 5.4vw, 6.5rem);
+}
+#why-ai p {
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+#why-ai p + p {
+  margin-top: 1em;
+}
+#why-ai .signoff {
+  font: 700 clamp(1.35rem, 2vw, 2.2rem) / 1.15 Space, Arial, sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+  max-width: 36ch;
+  text-wrap: balance;
+}
 footer {
   background: var(--light);
   color: var(--ink);
@@ -401,7 +433,7 @@ body:has(dialog[open]) {
     transform: none;
     grid-column: 1/-1;
     grid-row: 2;
-    gap: 26px;
+    gap: min(6vw, 26px);
     font-size: 14px;
   }
   #motion {
@@ -494,15 +526,25 @@ body:has(dialog[open]) {
   }
   #artists,
   #label,
+  #why-ai,
   dialog[open] {
     grid-template-columns: 1fr;
   }
   #artists,
-  #label {
+  #label,
+  #why-ai {
     padding-block: 64px;
   }
+  #why-ai {
+    gap: 36px;
+    justify-items: center;
+  }
+  #why-ai img {
+    max-width: 25rem;
+  }
   #artists h2,
-  #label h2 {
+  #label h2,
+  #studio-note {
     font-size: 11vw;
   }
   dialog {
