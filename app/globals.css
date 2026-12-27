@@ -245,6 +245,9 @@ canvas {
   gap: 7px;
   width: 31%;
 }
+.release-date {
+  text-wrap: balance;
+}
 strong {
   font-size: clamp(21px, 2vw, 42px);
   letter-spacing: -0.055em;
@@ -386,6 +389,10 @@ article {
 dialog h2 {
   font-size: clamp(38px, 4vw, 66px);
 }
+dialog .release-date {
+  display: block;
+  margin-bottom: 1rem;
+}
 .close {
   position: absolute;
   top: 12px;
@@ -510,6 +517,7 @@ body:has(dialog[open]) {
   }
   .title small {
     font-size: 12px;
+    letter-spacing: 0.04em;
   }
   strong {
     font-size: clamp(17px, 5vw, 26px);

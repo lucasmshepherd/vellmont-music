@@ -1,16 +1,21 @@
 import Image from 'next/image'
+import { connection } from 'next/server'
 import Hero from '../components/Hero'
 import Catalog from '../components/Catalog'
 import Logo from '../components/Logo'
+import { single } from '../lib/catalog'
 
-export default function Home() {
+export default async function Home() {
+  await connection()
+  const released = Date.now() >= single.releaseAt.getTime()
+
   return (
     <>
       <main>
         <div className='landing' id='home'>
           <Hero />
         </div>
-        <Catalog />
+        <Catalog initiallyReleased={released} />
         <section id='label'>
           <small>The label</small>
           <h2>

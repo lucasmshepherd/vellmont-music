@@ -1,6 +1,28 @@
 "use client";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { artist, single } from "../lib/catalog";
+
+function ReleaseDate({
+  released,
+  compact = false,
+}: {
+  released: boolean;
+  compact?: boolean;
+}) {
+  const date = single.releaseAt.toLocaleDateString("en-US", {
+    timeZone: "America/Phoenix",
+    month: compact ? "short" : "long",
+    day: "numeric",
+    year: "numeric",
+  });
+  return (
+    <small className="release-date">
+      <time dateTime={single.releaseAt.toISOString()}>
+        {`${released ? "Released" : "Releases"} ${date}`}
+      </time>
+    </small>
+  );
+}
 
 function ArtistWebsite() {
   const domain = new URL(artist.website).hostname;
@@ -17,16 +39,39 @@ function ArtistWebsite() {
   );
 }
 
-export default function Catalog() {
+export default function Catalog({
+  initiallyReleased,
+}: {
+  initiallyReleased: boolean;
+}) {
+  const [released, setReleased] = useState(initiallyReleased);
   const dialog = useRef<HTMLDialogElement>(null);
   const show = () => dialog.current?.showModal();
+
+  useEffect(() => {
+    if (initiallyReleased) return;
+
+    let timer: number;
+    function checkRelease() {
+      const remaining = single.releaseAt.getTime() - Date.now();
+      if (remaining <= 0) {
+        setReleased(true);
+        return;
+      }
+      // Cap long waits to stay within the browser's timeout limit.
+      timer = window.setTimeout(checkRelease, Math.min(remaining, 86_400_000));
+    }
+    checkRelease();
+    return () => window.clearTimeout(timer);
+  }, [initiallyReleased]);
+
   return (
     <>
       <section id="releases">
         <button id="release" onClick={show} aria-haspopup="dialog">
           <img src={single.artwork} alt="" />
           <span className="title">
-            <small>Featured single</small>
+            <ReleaseDate released={released} compact />
             <strong>{single.title}</strong>
           </span>
           <span className="act">{artist.name}</span>
@@ -74,6 +119,7 @@ export default function Catalog() {
         <article>
           <small>{artist.name} · Single</small>
           <h2 id="track">{single.title}</h2>
+          <ReleaseDate released={released} />
           <p>{single.description}</p>
           <div className="catalog-actions">
             <a
