@@ -22,6 +22,14 @@ export default function Home() {
             Vellmont Music is an independent label for fictional artists. We use AI to make their music and build the worlds they live in, from a singer’s mask
             to the story behind a single.
           </p>
+          <p>
+            We understand why so many people want nothing to do with AI. It’s hard to get excited about the future when the people selling it to you are
+            actively trying to replace you.
+          </p>
+          <p>
+            But we’re already living in the dystopia we were warned about. The people in power are going to use these tools whether we do or not. And when the
+            time comes to fight back, we can’t afford to let them be the only ones who know how.
+          </p>
         </section>
         <section id='why-ai' aria-labelledby='studio-note'>
           <Image
